@@ -1,535 +1,175 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CIS Controls Roadmap Tool | أداة خارطة طريق ضوابط CIS</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CIS Controls Roadmap Tool: from the gaps to a dated plan</title>
+<meta name="description" content="Mark how far each of the 18 CIS Controls has come in your organization and get a plan in phases with dates, in English and Arabic. Everything stays in your browser.">
+<link rel="icon" type="image/svg+xml" href="about/mark.svg">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="about/guide.css">
+<meta property="og:image" content="https://siteq8.github.io/cis-controls-tool/about/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
-    <!-- Header -->
-    <header class="header">
-        <div class="header-content">
-            <div class="logo">
-                <h1 id="appTitle">CIS Controls Roadmap Tool</h1>
-            </div>
-            <button class="btn-language" id="languageToggle" aria-label="Toggle Language">
-                <span id="langText">العربية</span>
-            </button>
-        </div>
-        <nav class="nav" id="mainNav">
-            <button class="nav-item active" data-view="dashboard">
-                <span class="nav-text">Dashboard</span>
-            </button>
-            <button class="nav-item" data-view="profile">
-                <span class="nav-text">Organization Profile</span>
-            </button>
-            <button class="nav-item" data-view="gap-analysis">
-                <span class="nav-text">Gap Analysis</span>
-            </button>
-            <button class="nav-item" data-view="roadmap">
-                <span class="nav-text">Roadmap</span>
-            </button>
-            <button class="nav-item" data-view="frameworks">
-                <span class="nav-text">Framework Mapping</span>
-            </button>
-            <button class="nav-item" data-view="reports">
-                <span class="nav-text">Reports</span>
-            </button>
-        </nav>
-    </header>
-
-    <main class="main-content">
-        <!-- Dashboard View -->
-        <section id="dashboard" class="view active">
-            <div class="dashboard-hero">
-                <h2 id="welcomeTitle">Welcome to CIS Controls Roadmap Tool</h2>
-                <p id="welcomeSubtitle">Professional gap analysis and implementation planning for CIS Controls v8.1</p>
-            </div>
-            
-            <div class="stats-grid">
-                <div class="stat-card">
-                    <div class="stat-icon" style="background: var(--color-bg-1);">📊</div>
-                    <div class="stat-content">
-                        <div class="stat-value">18</div>
-                        <div class="stat-label" id="totalControlsLabel">Total CIS Controls</div>
-                    </div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-icon" style="background: var(--color-bg-2);">✓</div>
-                    <div class="stat-content">
-                        <div class="stat-value">153</div>
-                        <div class="stat-label" id="totalSafeguardsLabel">Total Safeguards</div>
-                    </div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-icon" style="background: var(--color-bg-3);">🎯</div>
-                    <div class="stat-content">
-                        <div class="stat-value">56</div>
-                        <div class="stat-label" id="ig1Label">IG1 Safeguards</div>
-                    </div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-icon" style="background: var(--color-bg-4);">🎯</div>
-                    <div class="stat-content">
-                        <div class="stat-value">74</div>
-                        <div class="stat-label" id="ig2Label">IG2 Safeguards</div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="action-cards">
-                <div class="action-card">
-                    <h3 id="quickStartTitle">Quick Start</h3>
-                    <p id="quickStartDesc">Begin a new assessment or load an existing one</p>
-                    <div class="action-buttons">
-                        <button class="btn btn--primary" id="newAssessmentBtn">
-                            <span>New Assessment</span>
-                        </button>
-                        <button class="btn btn--secondary" id="loadAssessmentBtn">
-                            <span>Load Assessment</span>
-                        </button>
-                    </div>
-                </div>
-                <div class="action-card">
-                    <h3 id="progressTitle">Assessment Progress</h3>
-                    <div class="progress-display">
-                        <canvas id="progressChart" width="200" height="200"></canvas>
-                        <div class="progress-text">
-                            <div class="progress-value" id="overallProgress">0%</div>
-                            <div class="progress-label" id="completedLabel">Completed</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="recent-section" id="recentSection" style="display: none;">
-                <h3 id="recentTitle">Recent Assessments</h3>
-                <div id="recentList" class="recent-list"></div>
-            </div>
-        </section>
-
-        <!-- Organization Profile View -->
-        <section id="profile" class="view">
-            <div class="view-header">
-                <h2 id="profileTitle">Organization Profile</h2>
-                <p id="profileSubtitle">Provide your organization details to customize the assessment</p>
-            </div>
-            
-            <form id="profileForm" class="profile-form">
-                <div class="form-grid">
-                    <div class="form-group">
-                        <label class="form-label" id="orgNameLabel">Organization Name</label>
-                        <input type="text" class="form-control" id="orgName" required>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label class="form-label" id="sectorLabel">Sector</label>
-                        <select class="form-control" id="sector" required>
-                            <option value="">Select sector</option>
-                            <option value="financial">Financial Services &amp; Banking</option>
-                            <option value="healthcare">Healthcare</option>
-                            <option value="government">Government &amp; Public Sector</option>
-                            <option value="energy">Energy &amp; Utilities</option>
-                            <option value="telecom">Telecommunications</option>
-                            <option value="manufacturing">Manufacturing</option>
-                            <option value="retail">Retail &amp; E-Commerce</option>
-                            <option value="other">Other</option>
-                        </select>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label class="form-label" id="sizeLabel">Organization Size</label>
-                        <select class="form-control" id="orgSize" required>
-                            <option value="">Select size</option>
-                            <option value="small">Small (&lt;50 employees)</option>
-                            <option value="medium">medium (50-500 employees)</option>
-                            <option value="large">Large (500+ employees)</option>
-                        </select>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label class="form-label" id="maturityLabel">Current Maturity Level</label>
-                        <select class="form-control" id="maturity" required>
-                            <option value="">Select maturity level</option>
-                            <option value="initial">Initial</option>
-                            <option value="developing">Developing</option>
-                            <option value="defined">Defined</option>
-                            <option value="managed">Managed</option>
-                            <option value="optimizing">Optimizing</option>
-                        </select>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label class="form-label" id="targetIGLabel">Target Implementation Group</label>
-                        <select class="form-control" id="targetIG" required>
-                            <option value="">Select IG</option>
-                            <option value="IG1">IG1 - Essential Cyber Hygiene</option>
-                            <option value="IG2">IG2 - Enhanced Security</option>
-                            <option value="IG3">IG3 - Comprehensive Controls</option>
-                        </select>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label class="form-label" id="regionLabel">Regional Focus</label>
-                        <select class="form-control" id="region" required>
-                            <option value="">Select region</option>
-                            <option value="kuwait">Kuwait</option>
-                            <option value="saudi">Saudi Arabia</option>
-                            <option value="uae">UAE</option>
-                            <option value="qatar">Qatar</option>
-                            <option value="bahrain">Bahrain</option>
-                            <option value="oman">Oman</option>
-                            <option value="gcc">Other GCC</option>
-                            <option value="international">International</option>
-                        </select>
-                    </div>
-                </div>
-                
-                <div class="form-group">
-                    <label class="form-label" id="complianceLabel">Compliance Requirements (Select all that apply)</label>
-                    <div class="checkbox-grid" id="complianceCheckboxes">
-                        <label class="checkbox-label">
-                            <input type="checkbox" name="compliance" value="NIST">
-                            <span>NIST CSF</span>
-                        </label>
-                        <label class="checkbox-label">
-                            <input type="checkbox" name="compliance" value="ISO27001">
-                            <span>ISO 27001</span>
-                        </label>
-                        <label class="checkbox-label">
-                            <input type="checkbox" name="compliance" value="SAMA">
-                            <span>SAMA</span>
-                        </label>
-                        <label class="checkbox-label">
-                            <input type="checkbox" name="compliance" value="CBK">
-                            <span>CBK Kuwait</span>
-                        </label>
-                        <label class="checkbox-label">
-                            <input type="checkbox" name="compliance" value="NCA">
-                            <span>NCA-ECC</span>
-                        </label>
-                        <label class="checkbox-label">
-                            <input type="checkbox" name="compliance" value="PCI-DSS">
-                            <span>PCI-DSS</span>
-                        </label>
-                        <label class="checkbox-label">
-                            <input type="checkbox" name="compliance" value="SWIFT">
-                            <span>SWIFT CSCF</span>
-                        </label>
-                    </div>
-                </div>
-                
-                <div class="form-actions">
-                    <button type="submit" class="btn btn--primary">
-                        <span id="saveProfileBtn">Save Profile &amp; Continue</span>
-                    </button>
-                </div>
-            </form>
-        </section>
-
-        <!-- Gap Analysis View -->
-        <section id="gap-analysis" class="view">
-            <div class="view-header">
-                <h2 id="gapAnalysisTitle">Gap Analysis</h2>
-                <p id="gapAnalysisSubtitle">Assess your implementation status for each CIS Control</p>
-            </div>
-
-            <div class="gap-overview">
-                <div class="overview-card">
-                    <div class="gauge-container">
-                        <canvas id="complianceGauge" width="250" height="250"></canvas>
-                    </div>
-                    <div class="overview-stats">
-                        <div class="overview-stat">
-                            <span class="stat-label" id="igScoreLabel">IG Score</span>
-                            <span class="stat-value" id="igScore">0%</span>
-                        </div>
-                        <div class="overview-stat">
-                            <span class="stat-label" id="priorityGapsLabel">Priority Gaps</span>
-                            <span class="stat-value" id="priorityGapsCount">0</span>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="gap-chart-container">
-                    <canvas id="gapChart"></canvas>
-                </div>
-            </div>
-
-            <div class="controls-section">
-                <div class="controls-header">
-                    <h3 id="controlsTitle">CIS Controls Assessment</h3>
-                    <div class="controls-filters">
-                        <select class="form-control filter-select" id="statusFilter">
-                            <option value="all">All Status</option>
-                            <option value="0">Not Started</option>
-                            <option value="25">Planning</option>
-                            <option value="50">In Progress</option>
-                            <option value="75">Partially Implemented</option>
-                            <option value="100">Fully Implemented</option>
-                        </select>
-                    </div>
-                </div>
-                
-                <div id="controlsList" class="controls-list"></div>
-            </div>
-        </section>
-
-        <!-- Roadmap View -->
-        <section id="roadmap" class="view">
-            <div class="view-header">
-                <h2 id="roadmapTitle">Implementation Roadmap</h2>
-                <p id="roadmapSubtitle">Generate and customize your implementation timeline</p>
-            </div>
-
-            <div class="roadmap-config">
-                <div class="config-card">
-                    <h3 id="timelineConfigTitle">Timeline Configuration</h3>
-                    <div class="config-grid">
-                        <div class="form-group">
-                            <label class="form-label" id="startDateLabel">Project Start Date</label>
-                            <input type="date" class="form-control" id="startDate">
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label" id="durationLabel">Duration</label>
-                            <select class="form-control" id="duration">
-                                <option value="3">3 months</option>
-                                <option value="6">6 months</option>
-                                <option value="12" selected>12 months</option>
-                                <option value="18">18 months</option>
-                                <option value="24">24 months</option>
-                                <option value="36">36 months</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label" id="resourcesLabel">Resource Allocation</label>
-                            <select class="form-control" id="resources">
-                                <option value="minimal">Minimal</option>
-                                <option value="moderate" selected>Moderate</option>
-                                <option value="substantial">Substantial</option>
-                            </select>
-                        </div>
-                    </div>
-                    <button class="btn btn--primary" id="generateRoadmapBtn">
-                        <span id="generateBtnText">Generate Roadmap</span>
-                    </button>
-                </div>
-            </div>
-
-            <div id="roadmapDisplay" class="roadmap-display" style="display: none;">
-                <div class="roadmap-legend">
-                    <h4 id="phasesTitle">Implementation Phases</h4>
-                    <div class="legend-items">
-                        <div class="legend-item">
-                            <span class="legend-color" style="background: #0066CC;"></span>
-                            <span id="phase1Label">Phase 1: Quick Wins</span>
-                        </div>
-                        <div class="legend-item">
-                            <span class="legend-color" style="background: #28A745;"></span>
-                            <span id="phase2Label">Phase 2: Foundation</span>
-                        </div>
-                        <div class="legend-item">
-                            <span class="legend-color" style="background: #FFA500;"></span>
-                            <span id="phase3Label">Phase 3: Enhancement</span>
-                        </div>
-                        <div class="legend-item">
-                            <span class="legend-color" style="background: #6F42C1;"></span>
-                            <span id="phase4Label">Phase 4: Advanced</span>
-                        </div>
-                        <div class="legend-item">
-                            <span class="legend-color" style="background: #DC3545;"></span>
-                            <span id="phase5Label">Phase 5: Optimization</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="roadmap-timeline">
-                    <canvas id="roadmapChart"></canvas>
-                </div>
-            </div>
-        </section>
-
-        <!-- Framework Mapping View -->
-        <section id="frameworks" class="view">
-            <div class="view-header">
-                <h2 id="frameworksTitle">Framework Mapping</h2>
-                <p id="frameworksSubtitle">Visualize how CIS Controls map to other frameworks</p>
-            </div>
-
-            <div class="framework-selector">
-                <h3 id="selectFrameworksTitle">Select Frameworks to Compare</h3>
-                <div class="framework-checkboxes" id="frameworkCheckboxes">
-                    <label class="checkbox-label">
-                        <input type="checkbox" name="framework" value="NIST" checked>
-                        <span>NIST CSF 2.0</span>
-                    </label>
-                    <label class="checkbox-label">
-                        <input type="checkbox" name="framework" value="ISO27001" checked>
-                        <span>ISO 27001:2022</span>
-                    </label>
-                    <label class="checkbox-label">
-                        <input type="checkbox" name="framework" value="SAMA">
-                        <span>SAMA Framework</span>
-                    </label>
-                    <label class="checkbox-label">
-                        <input type="checkbox" name="framework" value="CBK">
-                        <span>CBK Kuwait</span>
-                    </label>
-                    <label class="checkbox-label">
-                        <input type="checkbox" name="framework" value="NCA">
-                        <span>NCA-ECC</span>
-                    </label>
-                    <label class="checkbox-label">
-                        <input type="checkbox" name="framework" value="PCI-DSS">
-                        <span>PCI-DSS</span>
-                    </label>
-                    <label class="checkbox-label">
-                        <input type="checkbox" name="framework" value="SWIFT">
-                        <span>SWIFT CSCF</span>
-                    </label>
-                </div>
-            </div>
-
-            <div class="framework-visual">
-                <div class="view-toggle">
-                    <button class="toggle-btn active" data-view-type="matrix" id="matrixViewBtn">Matrix View</button>
-                    <button class="toggle-btn" data-view-type="radar" id="radarViewBtn">Radar View</button>
-                </div>
-                
-                <div id="frameworkMatrix" class="framework-matrix"></div>
-                <div id="frameworkRadar" class="framework-radar" style="display: none;">
-                    <canvas id="radarChart"></canvas>
-                </div>
-            </div>
-
-            <div class="regional-templates">
-                <h3 id="regionalTemplatesTitle">Regional Compliance Templates</h3>
-                <div class="templates-grid">
-                    <button class="template-card" data-template="kuwait-banking">
-                        <div class="template-icon">🏦</div>
-                        <div class="template-name" id="kuwaitBankingTemplate">Kuwait Banking</div>
-                        <div class="template-desc">CBK + SWIFT + PCI-DSS</div>
-                    </button>
-                    <button class="template-card" data-template="saudi-financial">
-                        <div class="template-icon">💰</div>
-                        <div class="template-name" id="saudiFinancialTemplate">Saudi Financial</div>
-                        <div class="template-desc">SAMA + NCA-ECC</div>
-                    </button>
-                    <button class="template-card" data-template="gcc-healthcare">
-                        <div class="template-icon">🏥</div>
-                        <div class="template-name" id="gccHealthcareTemplate">GCC Healthcare</div>
-                        <div class="template-desc">ISO 27001 + DPA</div>
-                    </button>
-                    <button class="template-card" data-template="critical-infrastructure">
-                        <div class="template-icon">⚡</div>
-                        <div class="template-name" id="criticalInfraTemplate">Critical Infrastructure</div>
-                        <div class="template-desc">CIS + NIST + Regional</div>
-                    </button>
-                </div>
-            </div>
-        </section>
-
-        <!-- Reports View -->
-        <section id="reports" class="view">
-            <div class="view-header">
-                <h2 id="reportsTitle">Reports</h2>
-                <p id="reportsSubtitle">Generate comprehensive reports and export data</p>
-            </div>
-
-            <div class="report-types">
-                <div class="report-card" data-report="executive">
-                    <div class="report-icon" style="background: var(--color-bg-1);">📋</div>
-                    <h3 id="executiveReportTitle">Executive Summary</h3>
-                    <p id="executiveReportDesc">High-level compliance status and key recommendations</p>
-                    <button class="btn btn--primary generate-report-btn" data-report-type="executive">
-                        <span id="generateExecBtn">Generate Report</span>
-                    </button>
-                </div>
-                
-                <div class="report-card" data-report="detailed">
-                    <div class="report-icon" style="background: var(--color-bg-2);">📊</div>
-                    <h3 id="detailedReportTitle">Detailed Gap Analysis</h3>
-                    <p id="detailedReportDesc">Complete control-by-control assessment</p>
-                    <button class="btn btn--primary generate-report-btn" data-report-type="detailed">
-                        <span id="generateDetailedBtn">Generate Report</span>
-                    </button>
-                </div>
-                
-                <div class="report-card" data-report="roadmap-report">
-                    <div class="report-icon" style="background: var(--color-bg-3);">🗺️</div>
-                    <h3 id="roadmapReportTitle">Implementation Roadmap</h3>
-                    <p id="roadmapReportDesc">Phased implementation plan with timelines</p>
-                    <button class="btn btn--primary generate-report-btn" data-report-type="roadmap-report">
-                        <span id="generateRoadmapRepBtn">Generate Report</span>
-                    </button>
-                </div>
-                
-                <div class="report-card" data-report="framework">
-                    <div class="report-icon" style="background: var(--color-bg-4);">🔗</div>
-                    <h3 id="frameworkReportTitle">Framework Compliance</h3>
-                    <p id="frameworkReportDesc">Mapping to selected frameworks</p>
-                    <button class="btn btn--primary generate-report-btn" data-report-type="framework">
-                        <span id="generateFrameworkBtn">Generate Report</span>
-                    </button>
-                </div>
-            </div>
-
-            <div class="export-section">
-                <h3 id="exportDataTitle">Export Assessment Data</h3>
-                <div class="export-buttons">
-                    <button class="btn btn--secondary" id="exportJSONBtn">
-                        <span id="exportJSONText">Export JSON</span>
-                    </button>
-                    <button class="btn btn--secondary" id="exportExcelBtn">
-                        <span id="exportExcelText">Export Excel (CSV)</span>
-                    </button>
-                    <button class="btn btn--secondary" id="importJSONBtn">
-                        <span id="importJSONText">Import JSON</span>
-                    </button>
-                    <input type="file" id="importFile" accept=".json" style="display: none;">
-                </div>
-            </div>
-
-            <div class="data-management">
-                <h3 id="dataManagementTitle">Data Management</h3>
-                <div class="management-buttons">
-                    <button class="btn btn--outline" id="saveLocalBtn">
-                        <span id="saveLocalText">Save to Browser</span>
-                    </button>
-                    <button class="btn btn--outline" id="loadLocalBtn">
-                        <span id="loadLocalText">Load from Browser</span>
-                    </button>
-                    <button class="btn btn--outline" id="clearDataBtn" style="border-color: var(--color-error); color: var(--color-error);">
-                        <span id="clearDataText">Clear All Data</span>
-                    </button>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- Modal for displaying reports -->
-    <div id="reportModal" class="modal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h2 id="modalTitle">Report</h2>
-                <button class="modal-close" id="closeModal">&times;</button>
-            </div>
-            <div class="modal-body" id="modalBody"></div>
-            <div class="modal-footer">
-                <button class="btn btn--secondary" id="printReportBtn">
-                    <span id="printText">Print Report</span>
-                </button>
-                <button class="btn btn--primary" id="closeModalBtn">
-                    <span id="closeText">Close</span>
-                </button>
-            </div>
-        </div>
+<header class="top">
+  <div class="wrap">
+    <div class="name">
+      <img src="about/mark.svg" width="48" height="48" alt="">
+      <h1 id="appTitle"><span class="ar" lang="ar">أداة خارطة طريق ضوابط CIS</span><span class="en" lang="en">CIS Controls Roadmap Tool</span></h1>
     </div>
+    <div class="tools">
+      <a class="tool sq-l" href="about/"><span data-l="ar" lang="ar">عن الأداة</span><span data-l="en" lang="en">About</span></a>
+      <button type="button" class="tool sq-l" data-tour><span data-l="ar" lang="ar">جولة</span><span data-l="en" lang="en">Tour</span></button>
+      <button type="button" class="tool" id="languageToggle" lang="ar">العربية</button>
+    </div>
+  </div>
+</header>
+<nav class="nav" aria-label="Steps | الخطوات">
+  <div class="wrap">
+    <button type="button" class="tab" data-view="start" aria-current="page"><span class="ar" lang="ar">البداية</span><span class="en" lang="en">Start</span></button>
+    <button type="button" class="tab" data-view="profile" id="tabProfile"><span class="ar" lang="ar">المؤسسة</span><span class="en" lang="en">Organization</span></button>
+    <button type="button" class="tab" data-view="gaps" id="tabGaps"><span class="ar" lang="ar">الفجوات</span><span class="en" lang="en">Gaps</span></button>
+    <button type="button" class="tab" data-view="roadmap" id="tabRoadmap"><span class="ar" lang="ar">الخطة</span><span class="en" lang="en">Roadmap</span></button>
+    <button type="button" class="tab" data-view="report" id="tabReport"><span class="ar" lang="ar">التقرير</span><span class="en" lang="en">Report</span></button>
+  </div>
+</nav>
 
-    <!-- Toast notifications -->
-    <div id="toast" class="toast"></div>
+<main class="wrap">
+  <section id="start" class="view active">
+    <div class="open">
+      <h2><span class="ar" lang="ar">من الفجوات إلى خطة بتواريخ</span><span class="en" lang="en">From the gaps you have to a plan with dates</span></h2>
+      <p class="lead"><span class="ar" lang="ar">أدخل بيانات مؤسستك، ثم حدد إلى أين وصل كل ضابط من ضوابط CIS، فتحصل على خطة من مراحل لكل منها بداية ونهاية.</span><span class="en" lang="en">Say who you are, mark how far each of the 18 CIS Controls has come, and get a plan in phases, each with a start and an end.</span></p>
+      <div class="go">
+        <button type="button" class="btn first" data-view="profile" id="newAssessmentBtn"><span class="ar" lang="ar">ابدأ خطة جديدة</span><span class="en" lang="en">Start a new plan</span></button>
+        <button type="button" class="btn" data-import><span class="ar" lang="ar">افتح ملفا محفوظا</span><span class="en" lang="en">Open a saved file</span></button>
+      </div>
+    </div>
+    <figure class="sheet" id="example">
+      <figcaption>
+        <h3><span class="ar" lang="ar">مثال على الخطة</span><span class="en" lang="en">An example of the plan</span></h3>
+        <p><span class="ar" lang="ar">مؤسسة مالية لم تبدأ بعد، هدفها المجموعة الثانية (IG2) خلال 12 شهرا من اليوم</span><span class="en" lang="en">A financial organization that has not started, aiming at IG2 within 12 months from today</span></p>
+      </figcaption>
+      <div id="examplePlan"></div>
+    </figure>
+  </section>
 
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script src="app.js"></script>
+  <section id="profile" class="view">
+    <h2><span class="ar" lang="ar">المؤسسة</span><span class="en" lang="en">The organization</span></h2>
+    <p class="under"><span class="ar" lang="ar">يحدد القطاع ما تبدأ به الخطة، وتحدد المجموعة ما يدخل فيها.</span><span class="en" lang="en">The sector decides what the plan begins with, and the group decides what it includes.</span></p>
+    <form id="profileForm" class="sheet form">
+      <div class="field"><label for="orgName"><span class="ar" lang="ar">اسم المؤسسة</span><span class="en" lang="en">Name</span></label><input type="text" id="orgName" required></div>
+      <div class="field"><label for="sector"><span class="ar" lang="ar">القطاع</span><span class="en" lang="en">Sector</span></label>
+        <select id="sector" required>
+          <option value="" data-ar="اختر القطاع" data-en="Choose a sector">Choose a sector</option>
+          <option value="financial" data-ar="القطاع المالي" data-en="Financial services">Financial services</option>
+          <option value="healthcare" data-ar="القطاع الصحي" data-en="Healthcare">Healthcare</option>
+          <option value="government" data-ar="الجهات الحكومية" data-en="Government">Government</option>
+          <option value="energy" data-ar="الطاقة والمرافق" data-en="Energy and utilities">Energy and utilities</option>
+          <option value="telecom" data-ar="الاتصالات" data-en="Telecommunications">Telecommunications</option>
+          <option value="manufacturing" data-ar="الصناعة" data-en="Manufacturing">Manufacturing</option>
+          <option value="retail" data-ar="التجزئة والمتاجر الإلكترونية" data-en="Retail and online shops">Retail and online shops</option>
+          <option value="other" data-ar="قطاع آخر" data-en="Another sector">Another sector</option>
+        </select></div>
+      <div class="field"><label for="targetIG"><span class="ar" lang="ar">المجموعة المستهدفة</span><span class="en" lang="en">Target group</span></label>
+        <select id="targetIG" required>
+          <option value="1" data-ar="المجموعة الأولى (IG1)، 56 إجراء" data-en="IG1, 56 safeguards">IG1, 56 safeguards</option>
+          <option value="2" data-ar="المجموعة الثانية (IG2)، 130 إجراء" data-en="IG2, 130 safeguards" selected>IG2, 130 safeguards</option>
+          <option value="3" data-ar="المجموعة الثالثة (IG3)، 153 إجراء" data-en="IG3, 153 safeguards">IG3, 153 safeguards</option>
+        </select></div>
+      <div class="go"><button type="submit" class="btn first"><span class="ar" lang="ar">إلى الفجوات</span><span class="en" lang="en">Go to the gaps</span></button></div>
+    </form>
+  </section>
+
+  <section id="gaps" class="view">
+    <h2><span class="ar" lang="ar">الفجوات</span><span class="en" lang="en">The gaps</span></h2>
+    <p class="under"><span class="ar" lang="ar">حدد إلى أين وصل كل ضابط، وما لم تحدده يحسب أنه لم يبدأ.</span><span class="en" lang="en">Say how far each control has come. One you leave alone counts as not started.</span></p>
+    <div class="sheet tally">
+      <p><span class="big" id="igScore">0%</span> <span id="scoreText"></span></p>
+      <p id="priorityText"></p>
+    </div>
+    <div class="filter"><label for="statusFilter"><span class="ar" lang="ar">اعرض</span><span class="en" lang="en">Show</span></label>
+      <select id="statusFilter">
+        <option value="all" data-ar="كل الضوابط" data-en="All controls">All controls</option>
+        <option value="first" data-ar="أولويات القطاع" data-en="Priorities of the sector">Priorities of the sector</option>
+        <option value="open" data-ar="ما لم يكتمل" data-en="Not finished yet">Not finished yet</option>
+      </select></div>
+    <div id="controlsList" class="rows"></div>
+    <div class="go"><button type="button" class="btn first" data-view="roadmap"><span class="ar" lang="ar">إلى الخطة</span><span class="en" lang="en">Go to the roadmap</span></button></div>
+  </section>
+
+  <section id="roadmap" class="view">
+    <h2><span class="ar" lang="ar">الخطة</span><span class="en" lang="en">The roadmap</span></h2>
+    <p class="under"><span class="ar" lang="ar">تقسم المدة على المراحل بعدد ما لم يطبق بعد من إجراءات كل مرحلة، وهو محسوب من الحالات التي حددتها، والضابط الأقل جهدا يتقدم في مرحلته.</span><span class="en" lang="en">The time is shared between the phases by the safeguards each still needs, worked out from the states you set. Inside a phase the lighter controls come first.</span></p>
+    <div class="sheet form two">
+      <div class="field"><label for="startDate"><span class="ar" lang="ar">تاريخ البداية</span><span class="en" lang="en">Start date</span></label><input type="date" id="startDate"></div>
+      <div class="field"><label for="duration"><span class="ar" lang="ar">المدة</span><span class="en" lang="en">Duration</span></label>
+        <select id="duration">
+          <option value="3" data-ar="3 أشهر" data-en="3 months">3 months</option><option value="6" data-ar="6 أشهر" data-en="6 months">6 months</option><option value="12" data-ar="12 شهرا" data-en="12 months" selected>12 months</option><option value="18" data-ar="18 شهرا" data-en="18 months">18 months</option><option value="24" data-ar="24 شهرا" data-en="24 months">24 months</option><option value="36" data-ar="36 شهرا" data-en="36 months">36 months</option>
+        </select></div>
+    </div>
+    <div class="sheet" id="roadmapPlan"></div>
+    <div class="go"><button type="button" class="btn first" data-view="report"><span class="ar" lang="ar">إلى التقرير</span><span class="en" lang="en">Go to the report</span></button></div>
+  </section>
+
+  <section id="report" class="view">
+    <h2><span class="ar" lang="ar">التقرير</span><span class="en" lang="en">The report</span></h2>
+    <div class="go tight">
+      <button type="button" class="btn first" id="printReportBtn"><span class="ar" lang="ar">طباعة أو حفظ PDF</span><span class="en" lang="en">Print or save as PDF</span></button>
+      <button type="button" class="btn" id="exportExcelBtn"><span class="ar" lang="ar">جدول CSV</span><span class="en" lang="en">CSV table</span></button>
+      <button type="button" class="btn" id="exportJSONBtn"><span class="ar" lang="ar">حفظ العمل في ملف</span><span class="en" lang="en">Save the work to a file</span></button>
+      <button type="button" class="btn" data-import><span class="ar" lang="ar">فتح ملف</span><span class="en" lang="en">Open a file</span></button>
+      <button type="button" class="btn" id="clearDataBtn"><span class="ar" lang="ar">مسح الكل</span><span class="en" lang="en">Clear all</span></button>
+    </div>
+    <p class="under"><span class="ar" lang="ar">لا تحفظ الصفحة شيئا بعد إغلاقها، فاحفظ عملك في ملف وافتحه في المرة القادمة.</span><span class="en" lang="en">The page keeps nothing after it is closed. Save your work to a file and open it next time.</span></p>
+    <div class="sheet paper" id="reportBody"></div>
+  </section>
+</main>
+<input type="file" id="importFile" accept="application/json,.json" hidden>
+<p id="toast" class="toast" role="status"></p>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="ar" lang="ar">عمل مستقل لعلي العنزي ولا يمثل مركز أمن الإنترنت (CIS)، ونصوص الضوابط للمركز وينشرها برخصة <a class="keep" href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>، ولها <a href="https://www.cisecurity.org/insights/white-papers/cis-controls-v8-1-2-worksheet-arabic">ورقة عمل رسمية بالعربية</a> أعدها علي العنزي بدعم من المركز.</p>
+    <p class="en" lang="en">Independent work by Ali AlEnezi, not affiliated with the Center for Internet Security (CIS). The texts of the controls belong to CIS, which publishes them under <a class="keep" href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>. There is an <a href="https://www.cisecurity.org/insights/white-papers/cis-controls-v8-1-2-worksheet-arabic">official worksheet in Arabic</a>, made by Ali AlEnezi with the support of CIS.</p>
+    <ul>
+      <li><a href="https://github.com/SiteQ8/cis-controls-tool">GitHub</a></li>
+      <li><a href="mailto:site@hotmail.com"><span class="ar" lang="ar">مراسلة</span><span class="en" lang="en">Contact</span></a></li>
+    </ul>
+  </div>
+</footer>
+<script src="app.js"></script>
+<!-- guide -->
+<dialog class="sq sq-notice" id="sq-notice" aria-labelledby="sq-nh" aria-describedby="sq-np">
+  <div class="sq-in">
+    <img src="about/mark.svg" width="52" height="52" alt="">
+    <h2 id="sq-nh"><span data-l="ar" lang="ar" dir="rtl">تنويه</span><span data-l="en" lang="en" dir="ltr">Disclaimer</span></h2>
+    <p id="sq-np"><span data-l="ar" lang="ar" dir="rtl">هذه الأداة عمل مستقل لعلي العنزي ولا تمثل مركز أمن الإنترنت (CIS)، وترتيب الخطة ومددها تقدير تبدأ به النقاش مع فريقك، فلا يغني عن تقييم المخاطر ولا عن تدقيق مستقل.</span><span data-l="en" lang="en" dir="ltr">This tool is independent work by Ali AlEnezi and does not represent the Center for Internet Security (CIS). The order of the plan and its lengths are an estimate to begin a discussion with your team. They do not replace a risk assessment or an independent audit.</span></p>
+    <div class="sq-go">
+      <button type="button" class="sq-btn" data-enter autofocus><span data-l="ar" lang="ar" dir="rtl">ابدأ الاستخدام</span><span data-l="en" lang="en" dir="ltr">Continue</span></button>
+      <button type="button" class="sq-text" data-tour><span data-l="ar" lang="ar" dir="rtl">جولة في الأداة</span><span data-l="en" lang="en" dir="ltr">Take the tour</span></button>
+    </div>
+  </div>
+</dialog>
+<dialog class="sq sq-tour" id="sq-tour" aria-label="جولة في الأداة | A tour of the tool">
+  <div class="sq-ring" aria-hidden="true"></div>
+  <div class="sq-card">
+    <p class="sq-n"></p>
+    <div aria-live="polite">
+      <div class="sq-step" data-at="#example" hidden><h2><span data-l="ar" lang="ar" dir="rtl">المثال</span><span data-l="en" lang="en" dir="ltr">The example</span></h2><p><span data-l="ar" lang="ar" dir="rtl">هكذا تخرج الخطة: مراحل متتابعة، وتحت كل مرحلة ضوابطها وعدد إجراءاتها.</span><span data-l="en" lang="en" dir="ltr">This is what you get: phases in order, each with its controls and the number of safeguards.</span></p></div>
+      <div class="sq-step" data-at="#tabProfile" hidden><h2><span data-l="ar" lang="ar" dir="rtl">المؤسسة</span><span data-l="en" lang="en" dir="ltr">The organization</span></h2><p><span data-l="ar" lang="ar" dir="rtl">اكتب اسمها واختر القطاع والمجموعة المستهدفة.</span><span data-l="en" lang="en" dir="ltr">Give its name and choose the sector and the target group.</span></p></div>
+      <div class="sq-step" data-at="#tabGaps" hidden><h2><span data-l="ar" lang="ar" dir="rtl">الفجوات</span><span data-l="en" lang="en" dir="ltr">The gaps</span></h2><p><span data-l="ar" lang="ar" dir="rtl">حدد حالة كل ضابط واكتب ملاحظاتك تحته.</span><span data-l="en" lang="en" dir="ltr">Set the state of each control and write your notes under it.</span></p></div>
+      <div class="sq-step" data-at="#tabRoadmap" hidden><h2><span data-l="ar" lang="ar" dir="rtl">الخطة</span><span data-l="en" lang="en" dir="ltr">The roadmap</span></h2><p><span data-l="ar" lang="ar" dir="rtl">اختر تاريخ البداية والمدة، فتتغير مواعيد المراحل معهما.</span><span data-l="en" lang="en" dir="ltr">Choose the start date and the duration, and the phases move with them.</span></p></div>
+      <div class="sq-step" data-at="#tabReport" hidden><h2><span data-l="ar" lang="ar" dir="rtl">التقرير</span><span data-l="en" lang="en" dir="ltr">The report</span></h2><p><span data-l="ar" lang="ar" dir="rtl">اطبعه، أو نزل الجدول، أو احفظ عملك في ملف تكمله لاحقا.</span><span data-l="en" lang="en" dir="ltr">Print it, take the table, or save your work to a file you can continue later.</span></p></div>
+    </div>
+    <div class="sq-go">
+      <button type="button" class="sq-btn" data-next><span class="more"><span data-l="ar" lang="ar" dir="rtl">التالي</span><span data-l="en" lang="en" dir="ltr">Next</span></span><span class="last"><span data-l="ar" lang="ar" dir="rtl">إنهاء</span><span data-l="en" lang="en" dir="ltr">Done</span></span></button>
+      <button type="button" class="sq-text" data-back><span data-l="ar" lang="ar" dir="rtl">السابق</span><span data-l="en" lang="en" dir="ltr">Back</span></button>
+      <button type="button" class="sq-text" data-end><span data-l="ar" lang="ar" dir="rtl">إنهاء الجولة</span><span data-l="en" lang="en" dir="ltr">End the tour</span></button>
+    </div>
+  </div>
+</dialog>
+<script src="about/guide.js" data-key="cis-controls-tool-notice" defer></script>
+<!-- /guide -->
 </body>
 </html>
