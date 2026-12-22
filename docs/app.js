@@ -162,6 +162,7 @@ function makePlan({ first, group, start, months, percent }) {
 
   const end = new Date(start);
   end.setMonth(end.getMonth() + months);
+  if (end.getDate() !== start.getDate()) end.setDate(0);   // three months from 30 November is the end of February, not 2 March
   const total = phases.reduce((a, p) => a + p.n, 0);
   let before = 0;
   phases.forEach((p) => {
@@ -264,7 +265,8 @@ function download(text, type, name) {
   a.click();
   URL.revokeObjectURL(url);
 }
-const today = () => new Date().toISOString().split('T')[0];
+// The date where the visitor is. In UTC it would still be yesterday in Kuwait until three in the morning
+const today = () => { const d = new Date(); return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map((n) => String(n).padStart(2, '0')).join('-'); };
 
 function saveFile() {
   download(JSON.stringify({ ...work, roadmapConfig: { startDate: $('startDate').value, duration: Number($('duration').value) } }, null, 2), 'application/json', `cis-roadmap-${today()}.json`);
