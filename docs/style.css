@@ -64,6 +64,7 @@ main { flex: 1; padding-block: 48px 72px; }
 .btn:active { background: var(--blue-dark); color: var(--on-blue); }
 .go { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 .go.tight { margin-top: 16px; }
+.go.tight + .under { margin-top: 14px; }
 .sheet { margin-top: 28px; padding: 28px 32px; border: 1px solid var(--line); background: var(--sheet); }
 #example { margin-top: 48px; }
 #example figcaption p { margin-top: 2px; color: var(--soft); }
@@ -72,7 +73,7 @@ main { flex: 1; padding-block: 48px 72px; }
 .plan { display: grid; gap: 28px; margin-top: 20px; }
 #roadmapPlan .plan { margin-top: 0; }
 .plan .what { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 24px; }
-.plan .what b { font-weight: 600; }
+.plan .what b { font-weight: 600; text-wrap: balance; }
 .plan .what span, .plan .when { color: var(--soft); font-size: .9375rem; }
 .lane { position: relative; height: 18px; margin-block: 8px 6px; background: var(--tint); }
 .lane i { position: absolute; inset-block: 0; }
@@ -100,9 +101,11 @@ textarea { resize: vertical; }
 .filter label { margin: 0; }
 .filter select { width: auto; min-width: 220px; }
 .rows { border-top: 1px solid var(--line); }
+.rows:has(> .sheet) { border-top: 0; }
+.rows > .sheet { margin-top: 0; }
 .row { display: grid; grid-template-columns: 2rem minmax(0, 1fr) 140px 190px; gap: 4px 20px; align-items: center; padding: 14px 20px; border: 1px solid var(--line); border-top: 0; background: var(--sheet); }
-.row .no { color: var(--blue); font-weight: 600; }
-.who b { display: block; font-weight: 600; line-height: 1.5; }
+.row .no { align-self: start; color: var(--blue); font-weight: 600; line-height: 1.5; }
+.who b { display: block; font-weight: 600; line-height: 1.5; text-wrap: balance; }
 .who span { color: var(--soft); font-size: .9375rem; }
 .bar { display: block; height: 8px; background: var(--tint); }
 .bar i { display: block; height: 100%; background: var(--blue); transform-origin: left; }
@@ -153,6 +156,8 @@ tbody th { font-weight: 400; }
   .row select, .row details { grid-column: 1 / -1; }
   .row select { order: 3; margin-top: 8px; }
   .go .btn { flex: 1 1 auto; }
+  .facts { gap: 12px; }
+  .facts div:last-child { grid-column: 1 / -1; }
   .paper table, .paper tbody, .paper tr, .paper th, .paper td { display: block; width: auto; }
   .paper thead { display: none; }
   .paper tr { padding-block: 8px; border-top: 1px solid var(--line); }

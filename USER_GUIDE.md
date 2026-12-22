@@ -39,9 +39,9 @@ Choose the start date and the duration. The phases follow at once, each with its
 ## Report
 
 - **Print or save as PDF** prints the report without the rest of the page.
-- **CSV table** gives the list of controls with state, priority, effort and notes.
+- **Download a CSV table** gives the list of controls with state, priority, effort and notes.
 - **Save the work to a file** writes a JSON file with everything you entered.
-- **Open a file** brings back a file saved here or in the first version of the tool.
+- **Open a saved file** brings back a file saved here or in the first version of the tool.
 - **Clear all** empties the page.
 
 The page keeps nothing after it is closed. Save a file before you leave, and save another at each review: the date is in the name of the file.

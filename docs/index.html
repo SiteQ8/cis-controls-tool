@@ -83,7 +83,7 @@
 
   <section id="gaps" class="view">
     <h2><span class="ar" lang="ar">الفجوات</span><span class="en" lang="en">The gaps</span></h2>
-    <p class="under"><span class="ar" lang="ar">حدد إلى أين وصل كل ضابط، وما لم تحدده يحسب أنه لم يبدأ.</span><span class="en" lang="en">Say how far each control has come. One you leave alone counts as not started.</span></p>
+    <p class="under"><span class="ar" lang="ar">حدد إلى أين وصل كل ضابط، وما تتركه يحسب «لم يبدأ».</span><span class="en" lang="en">Say how far each control has come. One you leave alone counts as not started.</span></p>
     <div class="sheet tally">
       <p><span class="big" id="igScore">0%</span> <span id="scoreText"></span></p>
       <p id="priorityText"></p>
@@ -100,7 +100,7 @@
 
   <section id="roadmap" class="view">
     <h2><span class="ar" lang="ar">الخطة</span><span class="en" lang="en">The roadmap</span></h2>
-    <p class="under"><span class="ar" lang="ar">تقسم المدة على المراحل بعدد ما لم يطبق بعد من إجراءات كل مرحلة، وهو محسوب من الحالات التي حددتها، والضابط الأقل جهدا يتقدم في مرحلته.</span><span class="en" lang="en">The time is shared between the phases by the safeguards each still needs, worked out from the states you set. Inside a phase the lighter controls come first.</span></p>
+    <p class="under"><span class="ar" lang="ar">تأخذ كل مرحلة من المدة بقدر ما بقي فيها من إجراءات وفق الحالات التي حددتها، وتبدأ المرحلة بأقل الضوابط جهدا.</span><span class="en" lang="en">Each phase gets time in proportion to the safeguards it still needs, going by the states you set. Inside a phase the lighter controls come first.</span></p>
     <div class="sheet form two">
       <div class="field"><label for="startDate"><span class="ar" lang="ar">تاريخ البداية</span><span class="en" lang="en">Start date</span></label><input type="date" id="startDate"></div>
       <div class="field"><label for="duration"><span class="ar" lang="ar">المدة</span><span class="en" lang="en">Duration</span></label>
@@ -115,11 +115,11 @@
   <section id="report" class="view">
     <h2><span class="ar" lang="ar">التقرير</span><span class="en" lang="en">The report</span></h2>
     <div class="go tight">
-      <button type="button" class="btn first" id="printReportBtn"><span class="ar" lang="ar">طباعة أو حفظ PDF</span><span class="en" lang="en">Print or save as PDF</span></button>
-      <button type="button" class="btn" id="exportExcelBtn"><span class="ar" lang="ar">جدول CSV</span><span class="en" lang="en">CSV table</span></button>
-      <button type="button" class="btn" id="exportJSONBtn"><span class="ar" lang="ar">حفظ العمل في ملف</span><span class="en" lang="en">Save the work to a file</span></button>
-      <button type="button" class="btn" data-import><span class="ar" lang="ar">فتح ملف</span><span class="en" lang="en">Open a file</span></button>
-      <button type="button" class="btn" id="clearDataBtn"><span class="ar" lang="ar">مسح الكل</span><span class="en" lang="en">Clear all</span></button>
+      <button type="button" class="btn first" id="printReportBtn"><span class="ar" lang="ar">اطبع أو احفظ بصيغة PDF</span><span class="en" lang="en">Print or save as PDF</span></button>
+      <button type="button" class="btn" id="exportExcelBtn"><span class="ar" lang="ar">نزل جدول CSV</span><span class="en" lang="en">Download a CSV table</span></button>
+      <button type="button" class="btn" id="exportJSONBtn"><span class="ar" lang="ar">احفظ العمل في ملف</span><span class="en" lang="en">Save the work to a file</span></button>
+      <button type="button" class="btn" data-import><span class="ar" lang="ar">افتح ملفا محفوظا</span><span class="en" lang="en">Open a saved file</span></button>
+      <button type="button" class="btn" id="clearDataBtn"><span class="ar" lang="ar">امسح الكل</span><span class="en" lang="en">Clear all</span></button>
     </div>
     <p class="under"><span class="ar" lang="ar">لا تحفظ الصفحة شيئا بعد إغلاقها، فاحفظ عملك في ملف وافتحه في المرة القادمة.</span><span class="en" lang="en">The page keeps nothing after it is closed. Save your work to a file and open it next time.</span></p>
     <div class="sheet paper" id="reportBody"></div>

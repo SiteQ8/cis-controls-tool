@@ -1,6 +1,6 @@
 # Contributing
 
-What helps most is experience of a real programme: a sector whose first controls should be different, a control whose effort is wrong, or Arabic that could read better.
+What helps most is experience of a real program: a sector whose first controls should be different, a control whose effort is wrong, or Arabic that could read better.
 
 The controls, the sectors and the estimates are at the top of `docs/app.js`. The page is `docs/index.html` and its style is `docs/style.css`.
 

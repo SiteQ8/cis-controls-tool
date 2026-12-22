@@ -154,8 +154,8 @@ function makePlan({ first, group, start, months, percent }) {
   const take = (g, test) => left.filter((x) => x.left[g] && test(x.control)).map((x) => ({ control: x.control, n: x.left[g] })).sort((a, b) => order[a.control.effort] - order[b.control.effort] || a.control.id - b.control.id);
   const isFirst = (c) => first.includes(c.id);
   const phases = [
-    { ar: 'المجموعة الأولى في أولويات القطاع', en: 'IG1 in the controls the sector puts first', items: take(0, isFirst) },
-    { ar: 'المجموعة الأولى في بقية الضوابط', en: 'IG1 in the other controls', items: take(0, (c) => !isFirst(c)) },
+    { ar: 'إجراءات المجموعة الأولى في أولويات القطاع', en: 'IG1 in the controls the sector puts first', items: take(0, isFirst) },
+    { ar: first.length ? 'إجراءات المجموعة الأولى في بقية الضوابط' : 'إجراءات المجموعة الأولى', en: first.length ? 'IG1 in the other controls' : 'IG1 in every control', items: take(0, (c) => !isFirst(c)) },
     { ar: 'ما تضيفه المجموعة الثانية', en: 'What IG2 adds', items: take(1, () => true) },
     { ar: 'ما تضيفه المجموعة الثالثة', en: 'What IG3 adds', items: take(2, () => true) }
   ].map((p, i) => ({ ...p, tone: i + 1, n: p.items.reduce((a, x) => a + x.n, 0) })).filter((p) => p.n);
@@ -200,8 +200,8 @@ function showScore() {
   const open = first.filter((id) => stateOf(id) < 100).length;
   $('igScore').textContent = `${score()}%`;
   $('scoreText').textContent = say(`متوسط الضوابط التي تطلبها المجموعة ${['الأولى', 'الثانية', 'الثالثة'][target() - 1]}`, `the average of the controls that IG${target()} asks for`);
-  let line = say(`لم يكتمل ${open} من ${first.length} ضوابط يقدمها قطاعك على غيرها`, `${open} of the ${first.length} controls your sector puts first ${open === 1 ? 'is' : 'are'} not finished`);
-  if (!open) line = say('اكتملت الضوابط التي يقدمها قطاعك على غيرها', 'The controls your sector puts first are all finished');
+  let line = say(`أولويات القطاع التي لم تكتمل: ${open} من ${first.length}`, `${open} of the ${first.length} controls your sector puts first ${open === 1 ? 'is' : 'are'} not finished`);
+  if (!open) line = say('اكتملت أولويات القطاع كلها', 'The controls your sector puts first are all finished');
   if (!first.length) line = say('اختر القطاع في صفحة المؤسسة لتظهر أولوياته', 'Choose a sector on the organization page to see its priorities');
   $('priorityText').textContent = line;
 }
@@ -236,14 +236,14 @@ function showReport() {
   const first = firstOnes();
   const p = work.profile;
   const scope = controls.filter((c) => inScope(c, target()));
-  const heads = [say('الضابط', 'Control'), say('الحالة', 'State'), say('الأولوية', 'Priority'), say('الجهد المقدر', 'Effort, estimated'), say('ملاحظات', 'Notes')];
+  const heads = [say('الضابط', 'Control'), say('الحالة', 'State'), say('الأولوية', 'Priority'), say('الجهد المقدر', 'Estimated effort'), say('ملاحظات', 'Notes')];
   const cell = (i, text) => `<td data-label="${heads[i]}">${text}</td>`;
   $('reportBody').innerHTML = `
     <h3>${safe(p?.name) || say('المؤسسة', 'The organization')}</h3>
     <dl class="facts">
       <div><dt>${say('القطاع', 'Sector')}</dt><dd>${p ? sectors[p.sector]?.[lang] || '' : say('لم يحدد', 'Not set')}</dd></div>
-      <div><dt>${say('المجموعة المستهدفة', 'Target group')}</dt><dd>IG${target()}</dd></div>
-      <div><dt>${say('تاريخ التقييم', 'Date')}</dt><dd>${day(work.assessmentDate ? new Date(work.assessmentDate) : new Date())}</dd></div>
+      <div><dt>${say('المجموعة المستهدفة', 'Target group')}</dt><dd>${say(`${['الأولى', 'الثانية', 'الثالثة'][target() - 1]} (IG${target()})`, `IG${target()}`)}</dd></div>
+      <div><dt>${say('تاريخ التقييم', 'Assessed on')}</dt><dd>${day(work.assessmentDate ? new Date(work.assessmentDate) : new Date())}</dd></div>
       <div><dt>${say('النتيجة', 'Score')}</dt><dd>${score()}%</dd></div>
       <div><dt>${say('إجراءات لم تطبق بعد', 'Safeguards still missing')}</dt><dd>${plan.total}</dd></div>
     </dl>
@@ -273,7 +273,7 @@ function saveFile() {
 function saveTable() {
   // A note that starts with one of these signs would run as a formula in a spreadsheet
   const cell = (x) => `"${String(x ?? '').replace(/^[=+\-@]/, "'$&").replace(/"/g, '""')}"`;
-  const lines = [[say('رقم الضابط', 'Control'), say('اسمه', 'Name'), say('الحالة', 'State'), '%', say('الأولوية', 'Priority'), say('الجهد المقدر', 'Effort, estimated'), say('ملاحظات', 'Notes')]]
+  const lines = [[say('رقم الضابط', 'Control'), say('اسمه', 'Name'), say('الحالة', 'State'), '%', say('الأولوية', 'Priority'), say('الجهد المقدر', 'Estimated effort'), say('ملاحظات', 'Notes')]]
     .concat(controls.filter((c) => inScope(c, target())).map((c) => [c.id, c[lang].title, wordFor(stateOf(c.id)), stateOf(c.id), firstOnes().includes(c.id) ? say('أولى', 'First') : '', say(...efforts[c.effort]), work.controlStatuses[c.id]?.notes]));
   download('\ufeff' + lines.map((l) => l.map(cell).join(',')).join('\r\n'), 'text/csv', `cis-roadmap-${today()}.csv`);
 }
@@ -293,7 +293,7 @@ function openFile(file) {
       if (data.roadmapConfig?.duration) $('duration').value = data.roadmapConfig.duration;
       fillProfile();
       openView('gaps');
-      toast(say('فتح الملف', 'The file is open'));
+      toast(say('عاد عملك المحفوظ', 'Your saved work is back'));
     } catch (e) {
       toast(say('تعذرت قراءة الملف، فاختر ملفا حفظته من هذه الأداة', 'The file could not be read. Choose one saved from this tool'));
     }
