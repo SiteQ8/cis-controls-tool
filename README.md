@@ -9,7 +9,7 @@
 
 # CIS Controls Roadmap Tool
 
-Mark how far each of the 18 CIS Controls has come in your organization and get a plan in phases, each with a start and an end. It runs in the browser, in English and Arabic, and nothing you enter leaves the page.
+Mark how far each of the 18 CIS Controls (version 8.1) has come in your organization and get a plan in phases, each with a start and an end. It runs in the browser, in English and Arabic, and nothing you enter leaves the page.
 
 Use it at https://siteq8.github.io/cis-controls-tool/
 
@@ -54,7 +54,7 @@ Then open http://localhost:8000. There is no build step and nothing to install.
 
 CIS Controls Roadmap Tool is by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait who leads security architecture at one of the largest financial institutions in the country and chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.
 
-Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). If a compliance window is extended or cut, the plan is worked out for the new length first, and then the matching timetable in the book is corrected. It adds:
+Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). If a compliance window is extended or cut, the plan is worked out again for the new length, and the book gets a timetable to match. It adds:
 
 - A plan over 18 months, the window Kuwait gives for its national baseline (chapter 3, National Cybersecurity Governance)
 - The dates a treatment plan needs beside its owners and its budget (chapter 5, Principles of Security Engineering and Risk)
@@ -76,7 +76,7 @@ The [About page](https://siteq8.github.io/cis-controls-tool/about/) shows where 
 
 تستخدم معلومات الأداة في تحديث كتابه [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/).
 
-إذا مددت مهلة الالتزام أو قصرت حسبت الخطة على المدة الجديدة، ثم عدل الجدول المقابل لها في الكتاب.
+إذا مددت مهلة الالتزام أو قصرت أعيد حساب الخطة على المدة الجديدة، فيكون للكتاب جدول زمني يناسبها.
 
 - الجدول الزمني الذي تحتاج إليه خطة المعالجة في سجل المخاطر (الفصل 3، إدارة المخاطر)
 - خطة على 18 شهرا، وهي مهلة الالتزام بالضوابط الوطنية الأساسية في الكويت (الفصل 4، الحوكمة والسياسات والأطر والامتثال)

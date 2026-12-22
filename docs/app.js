@@ -249,7 +249,7 @@ function showReport() {
     </dl>
     <h3>${say('الخطة', 'The plan')}</h3>
     ${drawPlan(plan, false)}
-    <h3>${say('الضوابط', 'The controls')}</h3>
+    <h3>${say('ضوابط CIS، الإصدار 8.1', 'The CIS Controls, version 8.1')}</h3>
     <table>
       <thead><tr>${heads.map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead>
       <tbody>${scope.map((c) => `<tr><th scope="row">${c.id}. ${c[lang].title}</th>${cell(1, wordFor(stateOf(c.id)))}${cell(2, first.includes(c.id) ? say('أولى', 'First') : '')}${cell(3, say(...efforts[c.effort]))}${cell(4, safe(work.controlStatuses[c.id]?.notes))}</tr>`).join('')}</tbody>
