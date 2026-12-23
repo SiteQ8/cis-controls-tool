@@ -379,4 +379,4 @@ $('clearDataBtn').addEventListener('click', () => {
 });
 
 $('startDate').value = today();
-setLanguage('en');
+setLanguage(new URLSearchParams(location.search).get('lang') === 'ar' ? 'ar' : 'en');

@@ -1,19 +1,14 @@
-<!-- logo -->
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/about/logo-dark.svg">
-    <img src="docs/about/logo.svg" height="84" alt="CIS Controls Roadmap Tool">
-  </picture>
-</p>
-<!-- /logo -->
+# <img src="docs/about/mark.svg" width="36" height="36" alt="" align="center"> CIS Controls Roadmap Tool
 
-# CIS Controls Roadmap Tool
+<!-- film -->
+![Ten seconds of the tool: invented clinics mark how far two controls have come, and their plan appears in three dated phases](docs/about/flow.gif)
+
+Mark how far you have come on the CIS Controls and get a plan with phases and dates.
+
+**[Open it](https://siteq8.github.io/cis-controls-tool/)** | [How it works](https://siteq8.github.io/cis-controls-tool/about/) | [بالعربية](#بالعربية)
+<!-- /film -->
 
 Mark how far each of the 18 CIS Controls (version 8.1) has come in your organization and get a plan in phases, each with a start and an end. It runs in the browser, in English and Arabic, and nothing you enter leaves the page.
-
-Use it at https://siteq8.github.io/cis-controls-tool/
-
-![The first page, with an example plan for a financial organization that aims at IG2 within 12 months](docs/about/shot-en.webp)
 
 ## How the plan is made
 
@@ -48,41 +43,33 @@ Then open http://localhost:8000. There is no build step and nothing to install.
 - The state is set for a whole control. To record each of the 153 safeguards use the [CIS Audit Tool](https://siteq8.github.io/CIS-Audit-Tool/), and to read what a control asks for use the [CIS Controls Platform](https://siteq8.github.io/cis-controls-platform/).
 
 <!-- about -->
-## The author and the book
+## In my textbook
 
-<a href="https://cyberingulf.3li.info/"><img src="docs/about/books-en.webp" width="360" align="right" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
+<a href="https://cyberingulf.3li.info/"><img src="docs/about/books-en.webp" width="280" align="right" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
 
-CIS Controls Roadmap Tool is by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait who leads security architecture at one of the largest financial institutions in the country and chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.
+Kuwait gave its institutions 18 months to meet the national baseline, until 5 October 2027. Appendix D of my textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/), lays that work out in six parts of three months.
 
-Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). If a compliance window is extended or cut, the plan is worked out again for the new length, and the book gets a timetable to match. It adds:
-
-- A plan over 18 months, the window Kuwait gives for its national baseline (chapter 3, National Cybersecurity Governance)
-- The dates a treatment plan needs beside its owners and its budget (chapter 5, Principles of Security Engineering and Risk)
-- A short report that tells management where the work stands and when it ends (chapter 21, People, Culture and Workforce)
-
-The [About page](https://siteq8.github.io/cis-controls-tool/about/) shows where each of these lands in the book.
+CIS Controls Roadmap Tool is the work of [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait. [My other tools](https://github.3li.info/)
 
 <br clear="both">
 
 <div dir="rtl">
 
-## عن الأداة والكتاب
+## بالعربية
 
-<a href="https://gulfcyber.3li.info/"><img src="docs/about/books-ar.webp" width="360" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
+<!-- film-ar -->
+![عشر ثوان من الأداة، عيادات مختلقة تحدد أين وصلت في ضابطين فتظهر خطتها في ثلاث مراحل بتواريخها](docs/about/flow-ar.gif)
 
-أداة في المتصفح لمن يقود برنامج الأمن في مؤسسته، يحدد فيها إلى أين وصل كل ضابط من ضوابط CIS فترتب له ما بقي في مراحل بتواريخ.
+حدد أين وصلت في ضوابط CIS، وخذ خطة بمراحل وتواريخ.
 
-الأداة من إعداد [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات يقود هندسة الأمن في إحدى كبرى المؤسسات المالية في الكويت، ويرأس لجانا لمخاطر الأمن السيبراني في القطاع المالي في الكويت والخليج العربي.
+**[افتحها](https://siteq8.github.io/cis-controls-tool/)** | [شرحها](https://siteq8.github.io/cis-controls-tool/about/ar/)
+<!-- /film-ar -->
 
-تستخدم معلومات الأداة في تحديث كتابه [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/).
+<a href="https://gulfcyber.3li.info/"><img src="docs/about/books-ar.webp" width="280" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
 
-إذا مددت مهلة الالتزام أو قصرت أعيد حساب الخطة على المدة الجديدة، فيكون للكتاب جدول زمني يناسبها.
+يذكر الفصل الرابع من كتابي [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/) أن مهلة الجهات في الكويت للالتزام بالضوابط الوطنية الأساسية 18 شهرا، وهي إحدى المدد التي تختارها في الأداة.
 
-- الجدول الزمني الذي تحتاج إليه خطة المعالجة في سجل المخاطر (الفصل 3، إدارة المخاطر)
-- خطة على 18 شهرا، وهي مهلة الالتزام بالضوابط الوطنية الأساسية في الكويت (الفصل 4، الحوكمة والسياسات والأطر والامتثال)
-- تقرير قصير يجيب الإدارة عن سؤالها: أين نحن ومتى ننتهي (الفصل 4، الحوكمة والسياسات والأطر والامتثال)
-
-في [صفحة عن الأداة](https://siteq8.github.io/cis-controls-tool/about/ar/) موضع كل إضافة من فصول الكتاب.
+&rlm;CIS Controls Roadmap Tool من عمل [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات في الكويت، و[هذه بقية أدواتي](https://github.3li.info/ar/).
 
 <br clear="both">
 
